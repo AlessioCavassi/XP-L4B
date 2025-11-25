@@ -1,12 +1,13 @@
 import React from 'react';
-import Image from 'next/image';
 import ImageCarousel from '@/components/ImageCarousel';
 import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 import { FaBullhorn, FaChartLine, FaUsers, FaLightbulb, FaRocket } from 'react-icons/fa';
 
 export default function MarketingPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-black">
+      <Header />
       <main className="flex-grow">
         {/* Hero Section */}
         <section className="relative py-20 md:py-28 bg-gradient-to-b from-[var(--purple-deep)] to-[var(--purple-dark)] text-white overflow-hidden">
@@ -18,7 +19,7 @@ export default function MarketingPage() {
               </h1>
               <div className="w-24 h-1 bg-[var(--aqua-green)] mx-auto mb-8"></div>
               <p className="text-xl md:text-2xl text-white/90 mb-8">
-                Trasforma la tua strategia di marketing con soluzioni all'avanguardia che combinano creatività e tecnologia
+                Trasforma la tua strategia di marketing con soluzioni all&apos;avanguardia che combinano creatività e tecnologia
               </p>
             </div>
           </div>

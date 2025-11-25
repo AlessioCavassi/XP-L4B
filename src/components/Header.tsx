@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -24,6 +26,7 @@ const Header: React.FC = () => {
   const navItems = [
     { name: 'Home', path: '/' },
     { name: 'Servizi', path: '/servizi' },
+    { name: 'Prodotti', path: '/prodotti' },
     { name: 'HR', path: '/hr' },
     { name: 'Marketing', path: '/marketing' },
     { name: 'Chi Siamo', path: '/chi-siamo' },
@@ -43,7 +46,7 @@ const Header: React.FC = () => {
           <div className="relative flex items-center justify-center md:justify-between py-4 z-10">
             {/* Link a sinistra */}
             <div className="hidden md:flex space-x-6 flex-1 justify-center">
-              {navItems.slice(0, 2).map((item) => (
+              {navItems.slice(0, 3).map((item) => (
                 <Link
                   key={item.name}
                   href={item.path}
@@ -63,7 +66,7 @@ const Header: React.FC = () => {
 
             {/* Link a destra */}
             <div className="hidden md:flex space-x-6 flex-1 justify-center">
-              {navItems.slice(2).map((item) => (
+              {navItems.slice(3).map((item) => (
                 <Link
                   key={item.name}
                   href={item.path}

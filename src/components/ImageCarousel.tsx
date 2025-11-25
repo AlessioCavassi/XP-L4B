@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 // Simple implementation of wrap function since we don't need popmotion just for this
@@ -11,26 +11,32 @@ const wrap = (min: number, max: number, v: number) => {
 
 // Image configuration
 const getImages = (type: string = 'hr') => {
+  console.log(`Tipo di immagini richieste: ${type}`); // Log del tipo di immagini
+  
   if (type === 'marketing') {
-    return Array.from({ length: 7 }, (_, i) => ({
+    const marketingImages = Array.from({ length: 7 }, (_, i) => ({
       id: i + 1,
       src: `/documents/MARKETING/MARKETING${i + 1}.jpg`,
       alt: `Marketing Slide ${i + 1}`
     }));
+    console.log('Immagini di marketing:', marketingImages);
+    return marketingImages;
   }
   
   // Default to HR images
-  return Array.from({ length: 12 }, (_, i) => ({
+  const hrImages = Array.from({ length: 12 }, (_, i) => ({
     id: i + 1,
     src: `/documents/HR/HR${i + 1}.JPG`,
     alt: `HR Slide ${i + 1}`
   }));
+  
+  console.log('Immagini HR:', hrImages);
+  return hrImages;
 };
 
 interface ImageCarouselProps {
   imageType?: 'hr' | 'marketing';
 }
-
 // Varianze per l'animazione delle slide
 const variants = {
   enter: (direction: number) => {
@@ -66,9 +72,10 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ imageType = 'hr' }) => {
   // L'indice dell'immagine viene calcolato con `wrap` per creare un loop infinito
   const imageIndex = wrap(0, images.length, page);
 
-  const paginate = (newDirection: number) => {
-    setPage([page + newDirection, newDirection]);
-  };
+  // Funzione per gestire la navigazione
+  const paginate = useCallback((newDirection: number) => {
+    setPage(prevPage => [prevPage[0] + newDirection, newDirection]);
+  }, []);
 
   // Autoplay intelligente
   useEffect(() => {
@@ -79,7 +86,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ imageType = 'hr' }) => {
       }, 5000); // Cambia ogni 5 secondi
     }
     return () => clearInterval(interval);
-  }, [page, isHovering]); // Si riattiva quando cambia la pagina o lo stato di hover
+  }, [page, isHovering, paginate]);
 
   return (
     <div 

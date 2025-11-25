@@ -58,6 +58,33 @@ const serviceData = [
   }
 ];
 
+const mobileTopicCards = [
+  {
+    id: 'hr',
+    title: 'PER HR',
+    label: 'Formazione e Sviluppo',
+    description: "Soluzioni innovative per l'onboarding, la formazione continua e lo sviluppo delle competenze del team.",
+    image: '/images/hr/card1.jpg',
+    href: '/hr'
+  },
+  {
+    id: 'cards',
+    title: 'CARDS',
+    label: 'CARDS',
+    description: "Spazio dedicato alle tue card. Qui potrai inserire l'immagine e il contenuto definitivo.",
+    image: '/images/cards/giocodicartecollezionabilixpl4b.png',
+    href: '/prodotti'
+  },
+  {
+    id: 'marketing',
+    title: 'PER MARKETING',
+    label: 'Engagement e Campagne',
+    description: "Crea esperienze memorabili che catturano l'attenzione del pubblico e generano lead di qualità.",
+    image: '/images/marketing/card1.jpg',
+    href: '/marketing'
+  }
+];
+
 // Contenuto espandibile per la sezione Chi Siamo - contenuti originali e migliore contrasto
 const aboutSections = [
   {
@@ -352,6 +379,44 @@ const MobileOptimizedPage: React.FC = () => {
             <div className="w-1 h-3 bg-[var(--aqua-green)] rounded-full"></div>
           </div>
         </motion.div>
+      </section>
+      
+      <section className="py-10 px-4 bg-black backdrop-blur-sm relative" style={{ zIndex: 2 }}>
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <MobileParticlesBackground />
+        </div>
+        <div className="relative z-10">
+          <h2 className="font-heading text-2xl font-bold mb-2 text-center text-[var(--aqua-green)] drop-shadow-sm">Esplora le nostre aree</h2>
+          <p className="font-body text-sm text-center text-white font-medium bg-[var(--purple-deep)] py-2 px-4 rounded-lg shadow-sm border border-[var(--aqua-green)]/30 max-w-[90%] mx-auto mb-6">
+            Swipe orizzontale per scoprire HR, Cards e Marketing
+          </p>
+          <div className="mt-2 flex space-x-4 overflow-x-auto snap-x snap-mandatory pb-4 pl-1 pr-1">
+            {mobileTopicCards.map((card) => (
+              <motion.button
+                key={card.id}
+                className="snap-center w-[80%] flex-shrink-0 bg-white/5 rounded-2xl border border-[var(--aqua-green)]/30 shadow-[0_0_20px_rgba(0,0,0,0.7)] overflow-hidden backdrop-blur-md"
+                whileTap={{ scale: 0.97 }}
+                whileHover={{ scale: 1.02 }}
+                onClick={() => {
+                  window.location.href = card.href;
+                }}
+              >
+                <div className="relative h-40 w-full overflow-hidden">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-4 text-left">
+                  <p className="text-xs font-semibold text-white mb-1" data-component-name="MobileOptimizedPage">{card.title}</p>
+                  <h3 className="text-lg font-bold text-[var(--aqua-green)] mb-1">{card.label}</h3>
+                  <p className="text-sm text-white" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}>{card.description}</p>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        </div>
       </section>
       
       {/* Servizi - Carousel Card */}
